@@ -589,3 +589,475 @@ int main(){
 
 
 
+
+
+
+                                    // Doubly Linked List
+//  TRAVERSAL :                                     
+/*
+#include<iostream>
+#include<vector>
+using namespace std;
+
+// Doubly Linked List
+class Node {
+
+public:
+    int data;
+    Node* next;
+    Node* prev;
+
+    Node(int data, Node* next = NULL, Node* prev = NULL) {              // Check explanation below
+        this->data = data;
+        this->next = next;
+        this->prev = prev;
+    }
+
+    static Node* getHead(vector<int> &arr) {
+
+        Node* head = new Node(arr[0]);
+        Node* iterator = head;
+
+        for(int i = 1; i < arr.size(); i++) {
+
+            Node* temp = new Node(arr[i]);
+
+            iterator->next = temp;
+            temp->prev = iterator;
+
+            iterator = temp;
+        }
+
+        return head;
+    }
+
+    static Node* getTail(vector<int> &arr) {
+
+        Node* head = new Node(arr[0]);
+        Node* iterator = head;
+
+        for(int i = 1; i < arr.size(); i++) {
+
+            Node* temp = new Node(arr[i]);
+
+            iterator->next = temp;
+            temp->prev = iterator;
+
+            iterator = temp;
+        }
+
+        return iterator;  // Last node = Tail
+    }
+
+    static void traverseFront(Node* head) {
+
+        Node* temp = head;
+        int cnt = 0;
+
+        while(temp) {
+            cnt++;
+            cout << temp->data << " ";
+            temp = temp->next;
+        }
+
+        cout << "\nCount = " << cnt << "\n\n";
+    }
+
+    static void traverseBack(Node* tail) {
+
+        Node* temp = tail;
+        int cnt = 0;
+
+        while(temp) {
+            cnt++;
+            cout << temp->data << " ";
+            temp = temp->prev;
+        }
+
+        cout << "\nCount = " << cnt << "\n\n";
+    }
+};
+
+int main() {
+
+    vector<int> arr = {1,2,3,4,5};
+
+    Node* head = Node::getHead(arr);
+    Node* tail = Node::getTail(arr);
+
+    Node::traverseFront(head);
+    Node::traverseBack(tail);
+}
+*/
+
+// here we used 1 single constructor as there's 2 parameters of "Node*" data type so will create ambiguity.
+// else do this way :-
+
+    //static Node* createWithNext(int data, Node* next) {
+    //    return new Node(data, next, NULL);
+    //}
+
+    //static Node* createWithPrev(int data, Node* prev) {
+    //    return new Node(data, NULL, prev);
+    //}
+
+
+
+// Our parameter :
+    // Node(int data, Node* next = NULL, Node* prev = NULL) {
+    //     this->data = data;
+    //     this->next = next;
+    //     this->prev = prev;
+    // }
+
+// How it will work : 
+    // Node* a = new Node(3);               // Only data
+    // Node* b = new Node(3, a);            // Data + next
+    // Node* c = new Node(3, NULL, a);      // Data + prev
+    // Node* d = new Node(3, b, a);         // Data + next + prev
+
+
+
+                                        // INSERSION 
+
+// At Begining : 
+/*
+Node* insertHead(Node* head, int val) {
+
+    Node* newNode = new Node(val);
+
+    if(head == NULL)
+        return newNode;
+
+    newNode->next = head;
+    head->prev = newNode;
+
+    return newNode;
+}
+*/
+
+// At End : 
+/*
+Node* insertTail(Node* head, int val) {
+
+    Node* newNode = new Node(val);
+
+    if(head == NULL)
+        return newNode;
+
+    Node* temp = head;
+
+    while(temp->next != NULL) {
+        temp = temp->next;
+    }
+
+    temp->next = newNode;
+    newNode->prev = temp;
+
+    return head;
+}
+*/
+
+// Insertion Before a Given Node :
+/*
+void insertBefore(Node* curr, int val) {
+
+    if(curr == NULL)
+        return;
+
+    Node* newNode = new Node(val);
+
+    Node* back = curr->prev;
+
+    newNode->next = curr;
+    newNode->prev = back;
+
+    curr->prev = newNode;
+
+    if(back != NULL)
+        back->next = newNode;
+}
+*/
+
+// Insertion After a Given Node
+/*
+void insertAfter(Node* curr, int val) {
+
+    if(curr == NULL)
+        return;
+
+    Node* newNode = new Node(val);
+
+    Node* front = curr->next;
+
+    newNode->prev = curr;
+    newNode->next = front;
+
+    curr->next = newNode;
+
+    if(front != NULL)
+        front->prev = newNode;
+}
+*/
+
+
+//                          Complexity Comparison
+//  Insertion operation	                    Time
+// ----------------------------------------------
+// At beginning	                            O(1)
+// At end (head only)	                    O(n)
+// At end (tail available)	                O(1)
+// Before given node	                    O(1)
+// After given node	                        O(1)
+
+// For insertion before/after a given node, finding that node may itself take O(n).
+
+
+
+
+                                        // DELETION   
+// Delete the Head :
+/*
+Node* deleteHead(Node* head) {
+
+    if(head == NULL)                    // if 1st element is null
+        return NULL;
+
+    Node* temp = head;
+
+    head = head->next;
+
+    if(head != NULL)                    // if 2nd element is not null
+        head->prev = NULL;
+
+    delete temp;
+
+    return head;
+}
+*/
+
+// Delete the Tail
+/*
+Node* deleteTail(Node* head) {
+
+    if(head == NULL)                // 0 elements in LL (1st element is NULL)
+        return NULL;
+
+    if(head->next == NULL) {        // only 1 element in LL (2nd elemnt is NULL)
+        delete head;
+        return NULL;
+    }
+
+    Node* temp = head;
+
+    while(temp->next != NULL) {     // iterate & reach the last element  (now temp is the last element)
+        temp = temp->next;
+    }
+
+    Node* back = temp->prev;        // back is 2nd last element, we can reach using prev of last element
+
+    back->next = NULL;
+
+    delete temp;
+
+    return head;
+}
+*/
+
+
+// Delete a Node at a Given Position :  Example -> Delete the node at position 2 from {10, 20, 30, 40, 50}
+/*
+Node* deleteAtPosition(Node* head, int pos) {
+
+    if(head == NULL)
+        return NULL;
+
+    if(pos < 0)
+        return head;
+
+    Node* temp = head;
+    int cnt = 0;
+
+    while(temp != NULL && cnt < pos) {
+        temp = temp->next;
+        cnt++;
+    }
+
+    if(temp == NULL)
+        return head;
+
+    // If deleting head : POS 0 "need to delete head"
+    if(temp->prev == NULL) {            // if temp->prev is NULL that means it's head (POS 0)
+        head = temp->next;
+
+        if(head != NULL)                // 2nd elemnt is not NULL
+            head->prev = NULL;
+    }
+
+    else {
+        Node* back = temp->prev;
+        Node* front = temp->next;
+
+        back->next = front;
+
+        if(front != NULL)               // if last pos need to be deleted that means front = NULL
+            front->prev = back;         // so no need of this line in that case
+    }
+
+    delete temp;
+
+    return head;
+}
+*/
+
+
+
+// Delete a Given Node : Example-> Delete node 30   ⭐️⭐️⭐️
+/*
+void deleteNode(Node* temp) {
+
+    if(temp == NULL)
+        return;
+
+    Node* back = temp->prev;
+    Node* front = temp->next;
+
+    if(back != NULL)
+        back->next = front;
+
+    if(front != NULL)
+        front->prev = back;
+
+    delete temp;
+}
+*/
+
+
+//                      Complexity Comparison
+//  Operation	                        Time	Auxiliary Space
+//----------------------------------------------------------------
+// Delete head	                        O(1)	    O(1)
+// Delete tail (head only)	            O(n)	    O(1)
+// Delete at position	                O(n)	    O(1)
+// Delete given node pointer	        O(1)	    O(1)
+
+
+
+
+
+                                        // GFG - Insertion
+/*                                        
+class Solution {
+  public:
+    Node* insertAtPos(Node* head, int p, int x) {
+
+        Node* newN = new Node(x);
+
+        if(head == NULL)
+            return newN;
+
+        Node* temp = head;
+        int cnt = 0;
+
+        // Reach node at position p
+        while(temp->next != NULL && cnt < p) {
+            temp = temp->next;
+            cnt++;
+        }
+
+        Node* nextEle = temp->next;
+
+        // Connect new node
+        newN->next = nextEle;
+        newN->prev = temp;
+
+        if(nextEle != NULL)
+            nextEle->prev = newN;
+
+        temp->next = newN;
+
+        return head;
+    }
+};
+*/
+
+// Time Complexity    O(n)
+// Space Complexity   O(1)
+
+
+
+                                        // GFG - Deletion
+/*                                        
+class Solution {
+  public:
+    Node* delPos(Node* head, int k) {
+
+        if(head == NULL || k<=0) return head;   
+
+        if(k == 1){
+            Node* temp = head;
+            head = head->next;          // Head shifted to 2nd element
+
+            if(head != NULL)            // 2nd element is not NULL, if Only 1 element in LL then head shifted to 2nd element will be NULL then it will return NULL         
+                head->prev = NULL;      // 2nd element became new Head
+
+            delete temp;
+            return head;                
+        }
+
+        Node* temp = head;
+        int cnt = 1;
+
+        while(temp && cnt<k){
+            temp = temp->next;
+            cnt++;
+        }
+
+        if(temp == NULL) return head;           // K out of bound
+
+        Node* back = temp->prev;
+        Node* front = temp->next;
+
+        if(back){
+            back->next = front;
+        }
+
+        if(front){            
+            front->prev = back;
+        }
+
+        delete temp;
+
+        return head;
+    }
+};
+*/
+// Time Complexity	O(n)
+// Space Complexity	O(1)
+
+
+
+                                    // REVERSAL - GFG
+/*                                    
+class Solution {
+public:
+    Node* reverse(Node* head) {
+        Node* temp = head;
+        Node* newHead = NULL;
+
+        while(temp) {
+            Node* nextNode = temp->next;
+
+            temp->next = temp->prev;
+            temp->prev = nextNode;
+
+            newHead = temp;
+            temp = nextNode;
+        }
+
+        return newHead;
+    }
+};
+*/
+// T - O(n)
+// S - O(1)
