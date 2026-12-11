@@ -1061,3 +1061,69 @@ public:
 */
 // T - O(n)
 // S - O(1)
+
+
+
+
+                            // Merge 2 sorted Doubly Linked List
+/*
+class Node {
+public:
+    int data;
+    Node* next;
+    Node* prev;
+};
+
+class Solution {
+public:
+
+    Node* sortTwoLists(Node* first, Node* second) {
+
+        if(!first) return second;
+        if(!second) return first;
+
+        Node* dummy = new Node(-1);
+        Node* temp = dummy;
+
+        while(first && second) {
+
+            if(first->data <= second->data) {
+
+                temp->next = first;
+                first->prev = temp;
+
+                first = first->next;
+            }
+            else {
+
+                temp->next = second;
+                second->prev = temp;
+
+                second = second->next;
+            }
+
+            temp = temp->next;
+        }
+
+
+        // Attach remaining nodes
+        if(first) {
+            temp->next = first;
+            first->prev = temp;
+        }
+        else if(second) {
+            temp->next = second;
+            second->prev = temp;
+        }
+
+
+        Node* newHead = dummy->next;
+
+        newHead->prev = nullptr;
+
+        delete dummy;
+
+        return newHead;
+    }
+};
+*/
